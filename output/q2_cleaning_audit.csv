@@ -1,0 +1,4 @@
+rule,affected_values,result
+Station and timestamp,Rejected rows,6
+One rule per sensor,Previously present readings set to missing,-3
+Solar correction,Readings changed to zero,0
