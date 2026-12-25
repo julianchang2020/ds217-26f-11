@@ -1,0 +1,20 @@
+feature_name,source,earliest_offset_hours,latest_offset_hours,role
+station_name,station at cutoff,0,0,categorical
+air_temperature_c_t,air temperature at cutoff UTC timestamp,0,0,numeric
+relative_humidity_pct_t,relative humidity percentage at cutoff UTC timestamp,0,0,numeric
+interval_rain_mm_t,interval rain (mm) at cutoff UTC timestamp,0,0,numeric
+wind_speed_mps_t,wind speed (mps) at cutoff UTC timestamp,0,0,numeric
+maximum_wind_speed_mps_t,maximum wind speed (mps) at cutoff UTC timestamp,0,0,numeric
+barometric_pressure_hpa_t,bariometric temperature at cutoff UTC timestamp,0,0,numeric
+solar_radiation_w_m2_t,solar radiation at cutoff UTC timestamp,0,0,numeric
+wind_direction_sin_t,wind direction in 360 degree cycle,0,0,numeric
+wind_direction_cos_t,wind direction in 360 degree cycle,0,0,numeric
+air_temperature_lag_1h_c,air temperature 1 hour before the target hour,-1,-1,numeric
+air_temperature_lag_24h_c,air temperature 24 hours before the target hour,-24,-24,numeric
+air_temperature_lag_168h_c,air temperature 168 hours before the target hour,-168,-168,numeric
+air_temperature_mean_past_24h_c,Average available readings at the cutoff and during the preceding 23 hours,-24,-24,numeric
+air_temperature_change_1h_c,difference in air temperature measurements 1 hour apart,-1,-1,numeric
+target_hour_sin,target hour in Chicago time,0,0,numeric
+target_hour_cos,target hour in Chicago time,0,0,numeric
+target_day_of_year_sin,target weekday in Chicago time,0,0,numeric
+target_day_of_year_cos,target weekday in Chicago time,0,0,numeric
