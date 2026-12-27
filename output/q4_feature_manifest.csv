@@ -18,4 +18,3 @@ target_hour_sin,target hour in Chicago time,0,0,numeric
 target_hour_cos,target hour in Chicago time,0,0,numeric
 target_day_of_year_sin,target weekday in Chicago time,0,0,numeric
 target_day_of_year_cos,target weekday in Chicago time,0,0,numeric
-
