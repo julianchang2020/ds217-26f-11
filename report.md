@@ -10,6 +10,10 @@ Linear regression forecast achieved a lower test MAE, about 0.008 degrees Celsiu
 
 [Summarize the audit and station coverage. What evidence shows that cleaning preserved usable readings and distinguished them from gaps?]
 
+Based on q1_station_coverage, coverage was fairly even for the Foster and Oak Street stations. Among the 26,304 expected hours for each station, 25,407 hours were observed for Foster Weather Station (96.59% of Foster expected hours) and 25,482 hours were observed for Oak Street Weather Station (96.88% of Oak Street expected hours). The audit covers dates from 01/01/2022 00:00:00 to 12/31/2023 23:00:00 in Chicago time for both stations. 
+
+The preservation of usable readings is evidenced by the number of rejected rows (6, q2_cleaning_audit) and cleaned rows (50,889, q2_cleaned_observations) equaling the release total (50,895, q1_release_audit). This check ensures that only observed rows not meeting the quality checks (e.g. no UTC instant) were removed from the "weather" dataset, the remaining, eligible rows were kept, and no rows from the release went missing or duplicated. Preserved rows were distinguished from gaps as the release rows were checked for whether they contained a unique station_name, measurement_timestamp_utc pair where both values are present/not null. The presence of both values indicated the station observed a local timestamp with a UTC instant rather than an unmeasured gap. The number of preserved rows (50,889, q2_cleaned_observations) shows the number of rows that passed this pair requirement.
+
 ![Release exploration](output/q1_visualizations.png)
 
 ## Patterns
