@@ -1,15 +1,9 @@
 # Next-Hour Chicago Beach Air Temperature Forecast
 
 ## Executive Summary
-
-[Which forecast had lower test MAE, and by how many degrees Celsius? Identify the model, stations and period your answer covers.]
-
 Linear regression forecast achieved a lower test MAE, about 0.008 degrees Celsius lower than Ridge (alpha = 1000) and about 0.022 degrees Celsius lower than Random Forest for air temperature. Forecasts covered the Foster and Oak Street weather stations. For training and validation, a sample covering a target time period of 01/01/2022 00:00:00 to 06/30/2024 23:00:00 Chicago time. For testing, a target time period of 07/01/2024 00:00:00 to 01/01/2025 00:00:00 Chicago time.
 
 ## Data and Cleaning
-
-[Summarize the audit and station coverage. What evidence shows that cleaning preserved usable readings and distinguished them from gaps?]
-
 Based on q1_station_coverage, coverage was fairly even for the Foster and Oak Street stations. Among the 26,304 expected hours for each station, 25,407 hours were observed for Foster Weather Station (96.59% of Foster expected hours) and 25,482 hours were observed for Oak Street Weather Station (96.88% of Oak Street expected hours). The audit covers dates from 01/01/2022 00:00:00 to 12/31/2023 23:00:00 in Chicago time for both stations. 
 
 The preservation of usable readings is evidenced by the number of rejected rows (6, q2_cleaning_audit) and cleaned rows (50,889, q2_cleaned_observations) equaling the release total (50,895, q1_release_audit). This check ensures that only observed rows not meeting the quality checks (e.g. no UTC instant) were removed from the "weather" dataset, the remaining, eligible rows were kept, and no rows from the release went missing or duplicated. Preserved rows were distinguished from gaps as the release rows were checked for whether they contained a unique station_name, measurement_timestamp_utc pair where both values are present/not null. The presence of both values indicated the station observed a local timestamp with a UTC instant rather than an unmeasured gap. The number of preserved rows (50,889, q2_cleaned_observations) shows the number of rows that passed this pair requirement.
@@ -17,19 +11,16 @@ The preservation of usable readings is evidenced by the number of rejected rows 
 ![Release exploration](output/q1_visualizations.png)
 
 ## Patterns
+Training air temperatures were highest across both Foster and Oak Street stations in July-August, averaging 22-24 °C in both months. Training air temperatures were lowest in December-January, averaging -4 to -5 °C in 2022 and 0 to 1°C in 2023. Across both stations, air temperatures were generally highest (yellow) in 15:00-16:00 Chicago time and lowest in 6:00-8:00 Chicago time as indicated in q5_patterns below.
 
-[Report a training pattern with numbers from Q5. What does one correlation tell you, and what remains uncertain?]
-Training air temperatures were highest across both Foster and Oak Street stations in July-August, averaging 22-24 °C in both months. Training air temperatures were lowest in December-January, averaging -4 to -5 °C in 2022 and 0 to 1°C in 2023. Across both stations, air temperatures were generally highest (yellow) in 15:00-16:00 Chicago time and lowest in 6:00-8:00 Chicago time.
+A positive correlation was observed between air temperature and solar radiation (corr = 0.27, q5_correlations). This relationship indicates that an increase in solar radiation is associated with an increase in air temperature assuming other predictors are kept constant. However, this association alone is not able to accurately predict future air temperatures as other variables such as wind speed (corr = -0.178, q5_correlations) and barometric pressure (corr = -0.224, q5_correlations) frequently change (earlier assumption may not hold) and may also influence the forecast.
 
 ![Training patterns](output/q5_patterns.png)
 
 ## Forecast Design
-
-[Describe what each forecast could use at the cutoff. How did your split and preprocessing keep future information out of the comparison?]
+The persistence model utilizes each row's current air temperature reading only. The linear regression model also utilizes current air temperatures, but incorporates the other feature columns including relative humidity and interval rain. The q4_features data was split into train, validate, and test datasets; X_train/y_train incorporates 01/01/2022 to 12/31/2023, X_validation/y_validation incorporates 01/01/2024 to 06/30/2024, and X_test/y_test comprises of 07/01/2024 to 01/01/2025. The split and preprocessing process keeps future information out of the comparison by restricting the pipeline scope to training and validation information only. SimpleImputers and StandardScalers are wrapped in the pipeline and calculate medians/most frequent values using existing training and validation information only, leaving subsequent, future test data out. 
 
 ## Model Results
-
-[Replace the table with the four rows from Q9. Delete this prompt.]
 
 | Evaluation set | Model | MAE | RMSE | R2 | n |
 |---|---|---:|---:|---:|---:|
@@ -38,12 +29,13 @@ Training air temperatures were highest across both Foster and Oak Street station
 | Test | persistence_baseline | 0.507 | 0.780 | 0.993 | 8280 |
 | Test | linear_regression | 0.793 | 1.757 | 0.966 | 8280 |
 
-[Compare the forecasts on validation and test using your numbers. Where does the overall test result hold across stations and months?]
+As illustrated in the table above, test forecasts for air temperature were generally more accurate for persistence, generating a validation R2 of 0.989 and validation MAE of 0.617 compared to linear regression's 0.897 and 1.229 respectively. For test rows, persistence predictions also had less error, with a test R2 of 0.993 and test MAE of 0.507 compared to linear regression's 0.966 and 0.793 respectively. A similar trend was also observed in q8_station_metrics for Foster and Oak Street Weather stations, where persistence generated less mean absolute error and higher R2 values. 
 
-Test forecasts for air temperature were generally more accurate from Oak Street Weather Station, generating an R2 of 0.9715 compared to Foster's 0.9608 and a MAE of 0.74 compared to Foster's 0.84.
+Predictions made by the persistence and linear regression models were similar across the spring, summer, and fall months. q8_final_visualizations below indicated that the MAEs for linear regression were slightly lower than persistence between March to October, with the two model MAEs deviating from each other between November and February. Overall, the test result and linear regression model holds well between the months of March to October, but deviates the most between November and February (winter months).
 
 ![Final model results](output/q8_final_visualizations.png)
 
 ## Limitations
+Based on the data generated in q8, linear regression accurately forecasts air temperature between March and October, generating lower mean absolute errors than persistence during these months for validation and test data. However, the model performs poorly during the winter months between November and February, with higher errors and deviations from persistence observed during this period. Upon further investigation, many rows with December and January timestamps had zeros for model predictions. This findings suggests that imputation method may have contributed to inaccurate model predictions during December and January timestamps, leading to a high mean absolute error for the model.
 
-[Give a specific limitation of the data or evaluation. How does it narrow your conclusion?]
+
