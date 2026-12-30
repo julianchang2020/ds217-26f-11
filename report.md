@@ -36,6 +36,6 @@ Predictions made by the persistence and linear regression models were similar ac
 ![Final model results](output/q8_final_visualizations.png)
 
 ## Limitations
-Based on the data generated in q8, linear regression accurately forecasts air temperature between March and October, generating lower mean absolute errors than persistence during these months for validation and test data. However, the model performs poorly during the winter months between November and February, with higher errors and deviations from persistence observed during this period. Upon further investigation, many rows with December and January timestamps had zeros for model predictions. This findings suggests that imputation method may have contributed to inaccurate model predictions during December and January timestamps, leading to a high mean absolute error for the model.
+Based on the data generated in Q8 and q8_final_visualizations, linear regression accurately forecasts air temperature between March and October, generating lower mean absolute errors than persistence during these months for validation and test data. However, the model performs poorly during the winter months between November and February, with higher errors and deviations from persistence observed during this period. Upon further investigation, many rows with December and January timestamps had zeros for model predictions. This findings suggests that imputation method may have contributed to inaccurate model predictions during December and January timestamps, leading to a high mean absolute error for the model.
 
 
